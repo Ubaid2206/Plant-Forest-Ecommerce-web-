@@ -1,66 +1,167 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🌿 Plant Forest
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Plant Forest** is a full-featured e-commerce web application built with **Laravel 10** for buying and selling plants and plant accessories online. It includes a customer-facing storefront, user authentication, cart & wishlist functionality, checkout with order management, and a complete admin dashboard.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 👤 Customer Side
+- Browse plants and accessories by category
+- Search for plants in real time (AJAX-powered)
+- Add items to **Cart** (session-based) and manage quantities
+- **Wishlist** functionality to save favourite plants
+- **Checkout** with full address and order details form
+- Submit **Contact Us** messages and **Feedback**
+- Leave **Reviews** on products
+- User registration, login, and profile management
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 🛠️ Admin Dashboard
+- Protected by `isadmin` middleware
+- **CRUD** operations for Plants, Accessories, and Categories
+- View and delete Contact messages and Feedback submissions
+- View and manage all product Reviews
+- Order status management (Pending → Processing → Delivered)
+- Live search inside the admin panel (AJAX)
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🧰 Tech Stack
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+| Layer | Technology |
+|---|---|
+| Framework | Laravel 10 |
+| Language | PHP 8.1+ |
+| Frontend | Blade Templates, Bootstrap |
+| Authentication | Laravel UI (Auth Scaffolding) |
+| Alerts | SweetAlert2 via `realrashid/sweet-alert` |
+| Database | MySQL |
+| Session | Laravel Session (for Cart & Wishlist) |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 📁 Project Structure
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+```
+Plant-Forest/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/        # All feature controllers
+│   │   └── Middleware/         # isadmin middleware
+│   ├── Models/                 # Eloquent models (Plants, Accessory, order, etc.)
+│   └── Providers/
+├── database/
+│   └── migrations/             # All DB table migrations
+├── resources/
+│   └── views/                  # Blade templates (storefront + dashboard)
+├── routes/
+│   └── web.php                 # All web routes
+└── public/
+    └── upload/                 # Uploaded product images
+```
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+## ⚙️ Installation & Setup
 
-## Contributing
+### Prerequisites
+- PHP >= 8.1
+- Composer
+- MySQL
+- Node.js & npm (for frontend assets)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Steps
 
-## Code of Conduct
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/plant-forest.git
+   cd plant-forest
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. **Install PHP dependencies**
+   ```bash
+   composer install
+   ```
 
-## Security Vulnerabilities
+3. **Copy and configure the environment file**
+   ```bash
+   cp .env.example .env
+   ```
+   Then open `.env` and set your database credentials:
+   ```env
+   DB_DATABASE=plant_forest
+   DB_USERNAME=your_db_user
+   DB_PASSWORD=your_db_password
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. **Generate the application key**
+   ```bash
+   php artisan key:generate
+   ```
 
-## License
+5. **Run database migrations**
+   ```bash
+   php artisan migrate
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. **Create the storage symlink** (for uploaded images)
+   ```bash
+   php artisan storage:link
+   ```
+
+7. **Install frontend dependencies and compile assets**
+   ```bash
+   npm install && npm run dev
+   ```
+
+8. **Start the development server**
+   ```bash
+   php artisan serve
+   ```
+
+   The app will be available at `http://127.0.0.1:8000`
+
+---
+
+## 🔐 Admin Access
+
+To access the admin dashboard, the logged-in user must pass the `isadmin` middleware check. You can manually set the admin flag in the database or seed an admin user.
+
+Admin routes are protected under `/Dashboard` and its sub-routes.
+
+---
+
+## 🗄️ Database Tables
+
+| Table | Description |
+|---|---|
+| `users` | Registered users |
+| `plants` | Plant products |
+| `accessories` | Accessory products |
+| `categories` | Product categories |
+| `orders` | Customer orders |
+| `wishlists` | Saved wishlist items |
+| `reviews` | Product reviews |
+| `feedback` | User feedback submissions |
+| `contacts` | Contact form messages |
+| `checkouts` | Checkout/address records |
+
+---
+
+## 📦 Key Packages
+
+- [`laravel/ui`](https://github.com/laravel/ui) — Auth scaffolding
+- [`realrashid/sweet-alert`](https://github.com/realrashid/sweet-alert) — Beautiful alert messages
+- [`guzzlehttp/guzzle`](https://github.com/guzzle/guzzle) — HTTP client
+
+---
+
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).
+
+---
+
+## 🙌 Contributing
+
+Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
